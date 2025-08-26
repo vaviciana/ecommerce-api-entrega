@@ -1,5 +1,5 @@
-const fs = require('fs').promises;
-const path = require('path');
+import { promises as fs } from 'fs';
+import path from 'path';
 
 const cartsPath = path.join(__dirname, '../data/carts.json');
 
@@ -45,4 +45,4 @@ class CartManager {
     }
 }
 
-module.exports = CartManager;
+export default CartManager;

@@ -1,5 +1,9 @@
-const fs = require('fs').promises;
-const path = require('path');
+import { promises as fs } from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const productsPath = path.join(__dirname, '../data/products.json');
 
@@ -19,10 +23,10 @@ class ProductManager {
         const newId = products.length > 0 ? products[products.length - 1].id + 1 : 1;
 
         const newProduct = {
-        id: newId,
-        status: true,
-        thumbnails: [],
-        ...productData
+            id: newId,
+            status: true,
+            thumbnails: [],
+            ...productData
         };
 
         products.push(newProduct);
@@ -36,9 +40,9 @@ class ProductManager {
         if (index === -1) return null;
 
         products[index] = {
-        ...products[index],
-        ...updateData,
-        id: products[index].id // aseguramos que el id no cambie
+            ...products[index],
+            ...updateData,
+            id: products[index].id 
         };
 
         await fs.writeFile(productsPath, JSON.stringify(products, null, 2));
@@ -52,4 +56,5 @@ class ProductManager {
     }
 }
 
-module.exports = ProductManager;
+export default ProductManager;
+
